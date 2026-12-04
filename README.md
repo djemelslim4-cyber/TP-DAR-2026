@@ -6,10 +6,9 @@ SmartRoom est une application Java répartie qui permet aux étudiants et enseig
 **rechercher, réserver et suivre en temps réel** l'occupation des amphis, salles de TD, labos et
 salles de réunion, et de **discuter instantanément** entre utilisateurs connectés.
 
-| Binôme | |
+| Réalisé par | Niveau |
 |---|---|
-| Slim Djemel | LSI 3 |
-| *(nom du binôme)* | LSI 3 |
+| Slim Djemel (monôme) | LSI 3 |
 
 ---
 

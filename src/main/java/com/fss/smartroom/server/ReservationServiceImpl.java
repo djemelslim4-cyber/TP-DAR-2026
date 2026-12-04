@@ -59,6 +59,12 @@ public class ReservationServiceImpl extends UnicastRemoteObject implements Reser
         validateSlot(date, start, end);
         ServerMain.log("RMI  <- searchAvailable(" + date + " " + start + "-" + end + ", cap>=" + minCapacity
                 + ", " + equipments + ")");
+        return findFree(date, start, end, minCapacity, equipments);
+    }
+
+    /** Salles libres et compatibles, triees par capacite croissante (la plus adaptee d'abord). */
+    private List<Room> findFree(LocalDate date, LocalTime start, LocalTime end, int minCapacity,
+                                Set<String> equipments) {
         return store.rooms().stream()
                 .filter(r -> r.getCapacity() >= minCapacity)
                 .filter(r -> r.hasAll(equipments))
@@ -78,9 +84,9 @@ public class ReservationServiceImpl extends UnicastRemoteObject implements Reser
             Optional<Reservation> conflict = store.findConflict(roomId, date, start, end);
             if (conflict.isPresent()) {
                 // Suggestion intelligente : salles libres, au moins aussi grandes et avec les memes equipements.
-                List<Room> alternatives = searchAvailable(date, start, end, room.getCapacity(), room.getEquipments());
+                List<Room> alternatives = findFree(date, start, end, room.getCapacity(), room.getEquipments());
                 if (alternatives.isEmpty()) {
-                    alternatives = searchAvailable(date, start, end, 0, null).stream()
+                    alternatives = findFree(date, start, end, 0, null).stream()
                             .limit(3).collect(Collectors.toList());
                 }
                 throw new ReservationConflictException(room.getName() + " est deja reservee de "

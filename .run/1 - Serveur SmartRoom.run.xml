@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="1 - Serveur SmartRoom" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.fss.smartroom.server.ServerMain" />
+    <module name="smartroom" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

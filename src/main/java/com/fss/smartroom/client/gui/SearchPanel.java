@@ -68,7 +68,7 @@ public class SearchPanel extends JPanel {
         this.onReservationChange = onReservationChange;
         setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
-        JPanel criteria = new JPanel(new GridLayout(2, 1));
+        JPanel criteria = new JPanel(new GridLayout(3, 1));
         JPanel row1 = new JPanel(new FlowLayout(FlowLayout.LEFT));
         row1.add(new JLabel("Date :"));
         row1.add(date);
@@ -78,7 +78,6 @@ public class SearchPanel extends JPanel {
         row1.add(end);
         row1.add(new JLabel("Capacite min :"));
         row1.add(capacity);
-        row1.add(showAll);
         JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT));
         row2.add(new JLabel("Equipements :"));
         for (String eq : EQUIPMENTS) {
@@ -87,9 +86,12 @@ public class SearchPanel extends JPanel {
             row2.add(box);
         }
         JButton search = new JButton("Rechercher");
-        row2.add(search);
+        JPanel row3 = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        row3.add(showAll);
+        row3.add(search);
         criteria.add(row1);
         criteria.add(row2);
+        criteria.add(row3);
         Ui.titled(criteria, "Criteres de recherche (appel RMI searchAvailable)");
 
         table.setRowHeight(24);

@@ -37,7 +37,7 @@ public class ReservationStore {
         add(new Room("S12", "Salle S12", "Bloc B", Room.Type.SALLE_TD, 40, set("Projecteur", "Tableau interactif")));
         add(new Room("S14", "Salle S14", "Bloc B", Room.Type.SALLE_TD, 35, set("Projecteur")));
         add(new Room("S21", "Salle S21", "Bloc C", Room.Type.SALLE_TD, 30, set("Tableau interactif")));
-        add(new Room("L1", "Labo Info 1", "Bloc I", Room.Type.LABO, 25, set("PC", "Projecteur", "Reseau")));
+        add(new Room("L1", "Labo Info 1", "Bloc I", Room.Type.LABO, 30, set("PC", "Projecteur", "Reseau")));
         add(new Room("L2", "Labo Info 2", "Bloc I", Room.Type.LABO, 25, set("PC", "Reseau")));
         add(new Room("L3", "Labo Reseaux", "Bloc I", Room.Type.LABO, 20, set("PC", "Reseau", "Routeurs Cisco")));
         add(new Room("R1", "Salle de reunion", "Administration", Room.Type.SALLE_REUNION, 12, set("Visio", "Projecteur")));

@@ -100,11 +100,14 @@ Produit `target/smartroom.jar` (jar exécutable contenant ActiveMQ).
 
 ## Lancement
 
+0. **Compilation sous Windows sans IntelliJ** : double-cliquer sur `scripts\build.bat`
+   (utilise le Maven integre a IntelliJ et le JDK du dossier `.jdks`).
+
 1. **Serveur** (une seule fois) :
    ```bash
    java -jar target/smartroom.jar server
    ```
-   Sous Windows : double-cliquer sur `scripts\run-server.bat`.
+   Sous Windows : double-cliquer sur `scripts\run-server.bat` (journal aussi dans `smartroom-server.log`).
 
 2. **Clients** (autant que voulu, sur la même machine ou d'autres) :
    ```bash

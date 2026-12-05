@@ -28,8 +28,16 @@ public final class ServerMain {
 
     private ServerMain() { }
 
+    /** Journal du serveur : console + fichier smartroom-server.log (dossier courant). */
     public static synchronized void log(String message) {
-        System.out.println("[" + LocalTime.now().format(TIME) + "] " + message);
+        String line = "[" + LocalTime.now().format(TIME) + "] " + message;
+        System.out.println(line);
+        try (java.io.PrintWriter w = new java.io.PrintWriter(new java.io.OutputStreamWriter(
+                new java.io.FileOutputStream("smartroom-server.log", true), java.nio.charset.StandardCharsets.UTF_8))) {
+            w.println(line);
+        } catch (java.io.IOException ignored) {
+            // journal fichier facultatif
+        }
     }
 
     public static void main(String[] args) throws Exception {
@@ -37,6 +45,7 @@ public final class ServerMain {
         // Adresse annoncee dans les stubs RMI : indispensable pour un client sur une autre machine.
         System.setProperty("java.rmi.server.hostname", host);
 
+        new java.io.File("smartroom-server.log").delete();
         log("=== SmartRoom FSS - demarrage du serveur (" + host + ") ===");
 
         // 1. Broker JMS embarque

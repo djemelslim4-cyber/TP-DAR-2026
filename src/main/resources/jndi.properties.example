@@ -1,6 +1,0 @@
-# Configuration JNDI equivalente a celle construite dans le code (EventPublisher / NotificationSubscriber).
-# Renommer en jndi.properties pour l'utiliser avec new InitialContext() sans parametres.
-java.naming.factory.initial = org.apache.activemq.jndi.ActiveMQInitialContextFactory
-java.naming.provider.url = tcp://localhost:61616
-connectionFactoryNames = ConnectionFactory
-topic.EventsTopic = smartroom.events

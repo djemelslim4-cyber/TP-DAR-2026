@@ -1,0 +1,5 @@
+[10:42:14] === SmartRoom FSS - demarrage du serveur (localhost) ===
+[10:42:15] JMS  Broker ActiveMQ demarre sur tcp://localhost:61616
+[10:42:15] TCP  Serveur de chat en ecoute sur le port 5050
+[10:42:15] RMI  Service publie via JNDI : rmi://localhost:1099/ReservationService
+[10:42:15] === Serveur pret. Ctrl+C pour arreter. ===
